@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ụda Igbo</title>
+<meta name="claude:search" content="Ụda Igbo is an Igbo language learning web app. Learners study vowels, consonants and tone marks, compare minimal pairs, record their voice for a tone check, browse vocabulary and contribute translations. Styled as an e-learning dashboard.">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#134E4A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ụda Igbo">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#F8FAFC;--card:#fff;--line:#E2E8F0;--teal:#134E4A;--mint:#4DB3A2;--coral:#E05A47;--gold:#F2B705;--ink:#1E293B;--mut:#64748B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans',system-ui,sans-serif;background:#d9dde1;color:var(--ink);padding:24px;font-size:14px;line-height:1.5}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+.app{max-width:1280px;margin:auto;background:var(--card);border-radius:24px;display:grid;grid-template-columns:210px minmax(0,1fr);min-height:calc(100vh - 48px);overflow:hidden}
+aside{background:var(--bg);padding:28px 18px;display:flex;flex-direction:column;gap:6px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;margin-bottom:22px}
+.logo i{width:18px;height:18px;border-radius:50%;background:var(--coral);box-shadow:10px -4px 0 var(--mint);margin-right:8px}
+nav{display:flex;flex-direction:column;gap:4px}
+nav button{display:flex;gap:12px;align-items:center;padding:11px 16px;border-radius:14px;font-weight:500;text-align:left}
+nav button[aria-current=page]{background:#fff;box-shadow:0 6px 18px #0f172a12;color:var(--teal);font-weight:700}
+nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.promo{margin-top:auto;background:var(--coral);color:#fff;border-radius:18px;padding:18px;text-align:center}
+.promo b{display:block;font-size:30px;margin-bottom:6px}
+.pill{display:inline-block;background:#fff;color:var(--ink);border-radius:10px;padding:7px 14px;font-weight:600;font-size:13px}
+main{padding:24px 28px;min-width:0}
+header{display:flex;gap:12px;align-items:center;margin-bottom:20px}
+#q{flex:1;max-width:340px;min-width:0;border:0;background:var(--bg);border-radius:24px;padding:11px 20px}
+.sp{margin-left:auto}.chip{border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:12px;font-weight:600;white-space:nowrap;background:#fff}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+h2{font-size:17px;margin:22px 0 10px;font-weight:600}h2:first-child{margin-top:0}
+.banner{background:var(--mint);color:#fff;border-radius:20px;padding:30px;position:relative;overflow:hidden}
+.banner h1{font-size:25px;font-weight:600;line-height:1.3;max-width:420px}
+.stats{display:flex;gap:28px;margin-top:20px;flex-wrap:wrap}.stat{display:flex;gap:10px;align-items:center;font-size:12px}
+.stat i{width:34px;height:34px;border-radius:50%;background:var(--coral);display:grid;place-items:center;font-style:normal;font-weight:700;border:2px solid #fff}
+.stat:nth-child(2) i{background:var(--gold)}
+.banner+.cols{margin-top:22px}
+.art{position:absolute;right:20px;bottom:0;width:210px;height:170px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.two{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 4px}.row+.row{border-top:1px solid var(--line)}
+.sq{width:34px;height:34px;border-radius:9px;background:var(--gold);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.row:nth-child(2) .sq{background:var(--coral)}.row:nth-child(3) .sq{background:var(--mint)}.row:nth-child(4) .sq{background:#f4a7b0}
+.grow{flex:1;min-width:0}.mut{color:var(--mut);font-size:12px}
+.btn{border-radius:10px;padding:7px 13px;background:#eef6f5;color:var(--teal);font-weight:600;font-size:13px}
+.btn:hover,.btn.solid{background:var(--teal);color:#fff}.btn.rec{background:var(--coral);color:#fff}
+.teal{background:var(--mint);color:#fff;border:0}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.tile{border-radius:14px;padding:14px;color:#fff;background:var(--gold)}.tile+.tile{background:var(--coral)}.tile b{font-size:26px;display:block}
+.letters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.l{min-width:44px;height:44px;padding:0 8px;border-radius:12px;border:1px solid var(--line);font-size:18px;font-weight:600;background:#fff}
+.l.light{background:#fdebe8}.l.heavy{background:#e3f3f0}.l.di{border:2px dashed var(--gold)}
+.big{font-size:34px;font-weight:700}
+.bars{display:flex;gap:8px;align-items:flex-end;height:70px;margin:10px 0}.bars i{flex:1;border-radius:6px;background:var(--line);height:100%}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+input.f{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-top:4px}
+.ed{font-size:13px;padding:4px 7px;border-radius:8px;border:1px solid var(--line);background:#fff;flex:none}
+.badge{display:inline-block;font-size:10px;font-weight:600;background:#fff6da;color:#7a5a00;border-radius:6px;padding:1px 6px;vertical-align:middle;white-space:nowrap}
+.add{width:100%;margin-top:10px;border:2px dashed var(--line);border-radius:14px;padding:11px;font-weight:600;color:var(--teal)}
+.acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+dialog{border:0;border-radius:18px;padding:20px;width:min(460px,94vw);max-height:90vh;margin:auto;color:var(--ink)}dialog::backdrop{background:#0f172a80}
+dialog label{display:block;margin-top:10px;font-weight:500}.rc{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}.rc audio{width:100%;margin-top:8px}
+#toast{position:fixed;inset:auto;border:0;margin:0;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;width:max-content;max-width:90vw;display:none;z-index:9}
+.mob{display:none}
+@media(max-width:1020px){.cols{grid-template-columns:1fr}.art{display:none}}
+@media(max-width:720px){body{padding:0;background:#fff;padding-bottom:70px}.app{display:block;border-radius:0}
+aside{padding:0;background:none}aside .logo,aside .promo{display:none}
+nav{position:fixed;bottom:0;left:0;right:0;flex-direction:row;background:#fff;border-top:1px solid var(--line);z-index:5;padding:6px}
+nav button{flex:1;flex-direction:column;gap:2px;padding:6px 0;font-size:11px}
+main{padding:16px}header{flex-wrap:wrap}#q{max-width:none;flex-basis:100%}.banner{padding:22px}.banner h1{font-size:20px}.rail{display:none}.mob{display:block}}
+[data-theme=dark]{color-scheme:dark;--bg:#0d1524;--card:#121c2e;--line:#2a3750;--teal:#8adbc9;--ink:#e6edf5;--mut:#9aa9bf}
+[data-theme=dark] body{background:#070b14}
+[data-theme=dark] :is(nav button[aria-current=page],.chip,.l,.ed,dialog){background:#1b2740}
+[data-theme=dark] dialog{background:var(--card)}
+[data-theme=dark] .btn{background:#173640}
+[data-theme=dark] :is(.btn.solid,.btn:hover,.chip.on){background:#0f766e;border-color:#0f766e;color:#fff}
+[data-theme=dark] .btn.rec{background:var(--coral);color:#fff}
+[data-theme=dark] :is(.banner,.teal){background:#1f6f66}
+[data-theme=dark] .l.light{background:#43272a}[data-theme=dark] .l.heavy{background:#173a3c}
+[data-theme=dark] .badge{background:#40330c;color:#ffd666}
+[data-theme=dark] :is(.pill,#toast){background:#e6edf5;color:#121c2e}
+@media(max-width:720px){[data-theme=dark] body{background:var(--card)}[data-theme=dark] nav{background:var(--card)}[data-theme=dark] nav button[aria-current=page]{background:#1b2740}}
+</style>
+<script>try{var t=localStorage.getItem('uda-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head><body>
+<div class="app">
+<aside><div class="logo"><i></i>Ụda Igbo</div><nav id="nav"></nav>
+<div class="promo"><b>á à</b><p style="margin-bottom:10px">Tone changes meaning.</p><button class="pill" data-go="practice">Try a tone check</button></div></aside>
+<main>
+<header><input id="q" type="search" placeholder="Search Igbo or English" aria-label="Search Igbo or English">
+<span class="chip sp" id="net"></span><button class="chip" id="speed">1.0×</button><button class="chip" id="theme"></button><button class="chip" id="contrib" aria-pressed="false"></button><button class="chip" id="account">Log in</button></header>
+<div id="view"></div>
+</main></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" popover="manual"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S={saved:[],scores:[],entries:{}};try{Object.assign(S,JSON.parse(localStorage.getItem('uda')||'{}'))}catch(e){}
+let persist=()=>{try{localStorage.setItem('uda',JSON.stringify(S))}catch(e){}};
+const BASE_PAIRS={akwa:[['ákwá','HH','Cry / tears','Ọ na-ebe ákwá.'],['àkwà','LL','Bed','Nọdụ n’àkwà.'],['ákwà','HL','Cloth','Ákwà a mara mma.'],['àkwá','LH','Egg','Zụta àkwá.']],
+isi:[['ísí','HH','Head'],['ìsì','LL','Blindness'],['ísì','HL','Smell / scent']]};
+const PAT={HH:'High–High',LL:'Low–Low',HL:'High–Low',LH:'Low–High'};
+const RAW={'Numbers':'otu:one,abụọ:two,atọ:three,anọ:four,ise:five,isii:six,asaa:seven,asatọ:eight,itoolu:nine,iri:ten',
+'Days & time':'ụbọchị:day,abalị:night,ụtụtụ:morning,mgbede:evening,taa:today,echi:tomorrow,ụnyaahụ:yesterday,izu:week,ọnwa:month,afọ:year',
+'Food':'ji:yam,ede:cocoyam,ose:pepper,anụ:meat,azụ:fish,mmiri:water,nri:food,ofe:soup,osikapa:rice,agwa:beans',
+'Colors':'ọcha:white,ojii:black,uhie:red,ndụ ndụ:green,odo:yellow,anụnụ:blue',
+'Weather':'anwụ:sun,mmiri ozuzo:rain,ikuku:wind,igwe:sky,oyi:cold,okpomọkụ:heat',
+'People & family':'nne:mother,nna:father,nwa:child,nwanne:sibling,di:husband,nwunye:wife,nwoke:man,nwaanyị:woman,enyi:friend',
+'Home':'ụlọ:house,ọnụ ụzọ:doorway,oche:chair,akwa:bed,efere:plate,ite:pot',
+'Animals':'nkịta:dog,nwamba:cat,ewu:goat,ehi:cow,atụrụ:sheep,ọkụkọ:chicken,nnụnụ:bird,agụ:leopard',
+'Clothing':'uwe:garment,akwa:cloth,akpụkpọ ụkwụ:shoes,okpu:cap',
+'Body':'isi:head,anya:eye,ntị:ear,imi:nose,ọnụ:mouth,eze:teeth,aka:hand,ụkwụ:leg,obi:heart,afọ:belly',
+'Travel & school':'akwụkwọ:book,ụlọ akwụkwọ:school,onye nkuzi:teacher,ụgbọala:car,ụgbọelu:aeroplane,ahịa:market,ụzọ:road',
+'Health':'ahụ ike:health,ọgwụ:medicine,ụlọ ọgwụ:hospital,ọrịa:sickness,enyemaka:help'};
+const SLOTS=[['go','went','gone','je','jere / gara'],['eat','ate','eaten','ri','riri / eriela'],['come','came','come','bịa','bịara / abịala']];
+/* Every item has a stable id. Contributor changes are layered on top: S.added (new), S.edits (changed). */
+S.added=S.added||[];S.edits=S.edits||{};S.cats=S.cats||[];S.groups=S.groups||[];S.mode=!!S.mode;
+const BASE=[...Object.entries(RAW).flatMap(([c,v])=>v.split(',').map((p,n)=>{const[i,e]=p.split(':');return{id:`w:${c}:${n}`,cat:c,i,e}})),
+...[['Kedu?','How are you?'],['Ọ dị mma','I am fine / it is good'],['Nnọọ','Welcome'],['Daalụ','Thank you'],['Ka ọ dị','Goodbye']].map(([i,e],n)=>({id:'w:Phrases:'+n,cat:'Phrases',i,e})),
+...SLOTS.map((v,n)=>({id:'w:Verbs:'+n,cat:'Verbs',i:v[3],e:v[0],past:v[4].split(' / ')[0],done:v[4].split(' / ')[1]})),
+...Object.entries(BASE_PAIRS).flatMap(([g,l])=>l.map((x,n)=>({id:`p:${g}:${n}`,group:g,i:x[0],e:x[2],ex:x[3]}))),
+...'a ị ọ ụ e i o u b d f g h j k l m n ṅ p r s t v w y z ch gb gh gw kp kw nw ny sh'.split(' ').concat('mid tone').filter((x,n,a)=>x!=='mid'&&x!=='tone').map(x=>({id:'l:'+x,letter:true,i:x,e:'Letter sound'})),
+{id:'l:mid tone',letter:true,i:'mid tone',e:'Mid / step tone'}];
+/* carry over verb entries saved by the earlier version */
+for(const[k,v]of Object.entries(S.entries||{})){const n=SLOTS.findIndex(x=>x[0]==k);if(n>=0&&!S.edits['w:Verbs:'+n])S.edits['w:Verbs:'+n]={i:v.igbo_base,past:v.igbo_past,done:v.igbo_completed,ex:v.example_igbo,d:v.dialect}}
+const toneOf=w=>{const m=(w.normalize('NFD').match(/[\u0300\u0301]/g)||[]).map(c=>c=='\u0301'?'H':'L').join('');return PAT[m]?m:''};
+let OVER=[];
+const FIELDS=['cat','group','e','i','d','ex','exEn','past','done'];
+const clean=d=>Object.fromEntries(FIELDS.filter(k=>d&&d[k]!=null&&d[k]!=='').map(k=>[k,String(d[k]).slice(0,300)]));
+const items=()=>{const m=new Map(BASE.map(x=>[x.id,x]));for(const r of OVER){const x={...(m.get(r.item_id)||{id:r.item_id,i:'',e:'',letter:r.item_id.startsWith('l:')}),...clean(r.data),community:r.status!='approved'};m.set(r.item_id,x)}return[...m.values()]};
+const get=id=>items().find(x=>x.id==id);
+const find=k=>get(k)||items().find(x=>x.i==k);
+const cats=()=>[...new Set([...Object.keys(RAW),'Phrases','Verbs',...items().map(x=>x.cat).filter(Boolean)])];
+const groups=()=>[...new Set([...Object.keys(BASE_PAIRS),...items().map(x=>x.group).filter(Boolean)])];
+const inCat=c=>items().filter(x=>x.cat==c),inGroup=g=>items().filter(x=>x.group==g);
+S.saved=[...new Set(S.saved.map(k=>find(k)?.id).filter(Boolean))];
+S.scores.forEach(v=>v.w=find(v.w)?.id||v.w);
+const CLIPS={};
+let tab='learn',group='akwa',mode='compare',quiz=null,sel='p:akwa:0',cat='Numbers',flip=false,card=0,shown=false,result=null,rec=null,ac,speed=1;
+const NAV=[['learn','Learn','M3 11l9-8 9 8M5 10v10h14V10'],['practice','Practice','M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3'],['words','Words','M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z'],['saved','Saved','M6 3h12v18l-6-4-6 4z'],['profile','Profile','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0']];
+function toast(m){const t=$('#toast');t.textContent=m;try{t.hidePopover();t.showPopover()}catch(e){}t.style.display='block';clearTimeout(t.h);t.h=setTimeout(()=>{t.style.display='none';try{t.hidePopover()}catch(e){}},3500)}
+function play(x,at=0){const c=CLIPS[x.id];if(c){const a=new Audio(c.url);a.playbackRate=speed;setTimeout(()=>a.play().catch(()=>toast('This browser could not play that clip')),at*1000);return}
+const p=toneOf(x.i);p?tone(p,at):toast('No recording yet for “'+x.i+'”')}
+function tone(pat,at=0){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();let t=ac.currentTime+at+.05;
+for(const p of pat){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=p=='H'?262:196;const d=.32/speed;
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.03);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);t+=d+.06}}
+function pitch(x,sr){let r=0;for(const v of x)r+=v*v;if(Math.sqrt(r/x.length)<.015)return 0;
+const lo=Math.floor(sr/400),hi=Math.ceil(sr/70),n=x.length-hi,c=[];let max=0;
+for(let l=lo;l<=hi;l++){let s=0,a=0,b=0;for(let i=0;i<n;i++){s+=x[i]*x[i+l];a+=x[i]*x[i];b+=x[i+l]*x[i+l]}c[l]=s/Math.sqrt(a*b||1);max=Math.max(max,c[l])}
+if(max<.6)return 0;for(let l=lo+1;l<hi;l++)if(c[l]>.9*max&&c[l]>=c[l-1]&&c[l]>=c[l+1])return sr/l;return 0}
+async function score(blob,w){try{ac=ac||new AudioContext();const buf=await ac.decodeAudioData(await blob.arrayBuffer()),d=buf.getChannelData(0),sr=buf.sampleRate,N=Math.round(sr*.04),f=[];
+for(let i=0;i+N<d.length&&i<sr*8;i+=N/2|0){const p=pitch(d.subarray(i,i+N),sr);if(p)f.push(p)}
+if(f.length<8){toast('Could not hear enough voice. Move closer and try again.');return}
+const med=a=>a.sort((x,y)=>x-y)[a.length>>1],h=f.length>>1,a=med(f.slice(0,h)),b=med(f.slice(h)),st=12*Math.log2(b/a),target={HL:-4,LH:4,HH:0,LL:0}[toneOf(w.i)],err=Math.abs(st-target);
+const pts=err<1.5?100:err<3?70:err<5?50:30;result={w:w.id,pts,a,b,st,url:URL.createObjectURL(blob)};S.scores.push({w:w.id,pts,t:Date.now()});persist();render()}
+catch(e){toast('That audio could not be read. Try another recording.')}}
+async function record(){if(rec){rec.stop();return}try{const s=await navigator.mediaDevices.getUserMedia({audio:true}),chunks=[],word=get(sel);rec=new MediaRecorder(s);
+rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{s.getTracks().forEach(t=>t.stop());rec=null;render();score(new Blob(chunks,{type:chunks[0]?.type}),word)};rec.start();render();setTimeout(()=>rec&&rec.state=='recording'&&rec.stop(),4000)}
+catch(e){rec=null;toast('Microphone is blocked here. Upload a voice recording instead.')}}
+const save=x=>`<button class="btn" data-save="${esc(x.id)}" aria-pressed="${S.saved.includes(x.id)}" aria-label="Save ${esc(x.i)}">${S.saved.includes(x.id)?'★':'☆'}</button>`;
+const pen=x=>S.mode?`<button class="ed" data-edit="${esc(x.id)}" aria-label="Edit ${esc(x.i)}">✏️</button>`:'';
+const badge=x=>x.community?' <span class="badge">Community / Unverified</span>':'';
+const playBtn=x=>CLIPS[x.id]||toneOf(x.i)&&x.group?`<button class="btn" data-play="${esc(x.id)}" aria-label="Play ${esc(x.i)}">▶</button>`:'';
+const extra=x=>[x.d,x.past&&'Past: '+x.past,x.done&&'Completed: '+x.done,x.ex,x.exEn].filter(Boolean).map(esc).join(' · ');
+const addBtn=(kind,key,label='+ Add Entry')=>S.mode?`<button class="add" data-add="${kind}" data-key="${esc(key)}">${label}</button>`:'';
+const avg=()=>S.scores.length?Math.round(S.scores.reduce((a,s)=>a+s.pts,0)/S.scores.length):0;
+function rail(){const l=S.scores.slice(-12),pts=l.map((s,i)=>`${i*(200/Math.max(l.length-1,1))},${70-s.pts*.6}`).join(' ');
+return `<div><h2>Current activity</h2><div class="card teal"><b>Speaking score</b><div class="mut" style="color:#fff">${l.length?'Your last '+l.length+' tries':'Record a word to start your chart'}</div><svg viewBox="-4 0 208 76" width="100%" height="80"><polyline points="${l.length>1?pts:'0,70 200,70'}" fill="none" stroke="#fff" stroke-width="2.5"/></svg></div>
+<div class="tiles"><div class="tile"><b>${S.scores.length}</b>Drills done</div><div class="tile"><b>${avg()}%</b>Average</div></div></div>`}
+const top3=()=>`<div><h2>Top contributors</h2><div class="card">${['Adaeze','Chidi','Ngozi'].map((n,i)=>`<div class="row"><span class="sq">${n[0]}</span><span class="grow"><b>${n}</b><div class="mut">${[42,31,18][i]} verified clips</div></span></div>`).join('')}<div class="mut">Sample names, until real contributors join.</div></div></div>`;
+const V={
+learn(){return `<h2>Analytics overview</h2><div class="banner"><h1>Nnọọ! Learn Igbo, tones and all.</h1><p>Free lessons. No paywalls.</p>
+<div class="stats"><div class="stat"><i>8</i><span>Vowels<br>Ụdaume</span></div><div class="stat"><i>28</i><span>Consonants<br>Mgbochiume</span></div></div>
+<svg class="art" viewBox="0 0 210 170" aria-hidden="true"><rect x="20" y="18" width="100" height="56" rx="18" fill="#fff"/><path d="M45 72l-6 20 26-20z" fill="#fff"/><text x="70" y="55" font-size="26" font-weight="700" fill="#134E4A" text-anchor="middle">Kedu?</text><rect x="100" y="90" width="92" height="50" rx="16" fill="#E05A47"/><path d="M165 138l12 18-30-18z" fill="#E05A47"/><text x="146" y="122" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">Ọ dị mma</text><circle cx="175" cy="40" r="14" fill="#F2B705"/><circle cx="55" cy="130" r="8" fill="#F2B705"/></svg></div>
+<div class="cols"><div><h2>Your path</h2><div class="card">${[['Ụ','Tone marks & vowels','Beginner','learn'],['A','Minimal pairs','Beginner','practice'],['W','Everyday words','Intermediate','words'],['V','Verbs & tenses','Advanced','words']].map(r=>`<div class="row"><span class="sq">${r[0]}</span><span class="grow"><b>${r[1]}</b><div class="mut">${r[2]}</div></span><button class="btn" data-go="${r[3]}" ${r[3]=='learn'?'data-jump="basics"':''} ${r[0]=='V'?'data-pick="Verbs"':''}>Start</button></div>`).join('')}</div></div>${rail().replace('<div>','<div class="rail">')}<div class="rail">${top3()}</div></div>
+<h2 id="basics">Basics & foundations</h2><div class="card"><b>Vowels (Ụdaume)</b>
+<div class="mut">Light (mfe)</div><div class="letters">${['a','ị','ọ','ụ'].map(x=>`<button class="l light" data-letter="${x}">${x}</button>`).join('')}</div>
+<div class="mut">Heavy (arọ)</div><div class="letters">${['e','i','o','u'].map(x=>`<button class="l heavy" data-letter="${x}">${x}</button>`).join('')}</div>
+<b>Consonants (Mgbochiume)</b><div class="letters">${'b d f g h j k l m n ṅ p r s t v w y z'.split(' ').map(x=>`<button class="l" data-letter="${x}">${x}</button>`).join('')}${'ch gb gh gw kp kw nw ny sh'.split(' ').map(x=>`<button class="l di" data-letter="${x}">${x}</button>`).join('')}</div>
+<b>Tone marks (Akara Ụda)</b><div class="letters"><button class="btn" data-tone="H">▶ High á</button><button class="btn" data-tone="L">▶ Low à</button><button class="btn" data-letter="mid tone">Mid / step tone</button></div>
+<button class="btn solid" data-go="practice">Try your first tone check</button></div>`},
+practice(){const p=inGroup(group),words=inCat(cat),w=words[card%words.length],x=get(sel)||items().find(v=>v.group),pat=toneOf(x.i);
+return `<h2>Listen, repeat, score</h2><div class="card" style="text-align:center"><div class="big">${esc(x.i)}</div><div>${esc(x.e)}${pat?' · '+PAT[pat]:''}${badge(x)}</div><div class="mut">${CLIPS[x.id]?'Community recording':'Tone guide only: plays the pitch pattern, not a spoken word'}</div>
+<div class="tabs" style="justify-content:center;margin:12px 0 0">${pen(x)}<button class="btn" data-play="${esc(x.id)}">▶ Listen</button>${pat?`<button class="btn rec" id="rec">${rec?'■ Stop':'● Record'}</button><label class="btn" style="cursor:pointer">Upload recording<input type="file" id="up" accept="audio/*" hidden></label>`:''}</div>
+${result&&result.w==x.id?`<div class="big" style="color:var(--teal);margin-top:12px">${result.pts}%</div><div class="bars" style="max-width:220px;margin-inline:auto">${[result.a,result.b].map(f=>`<i style="background:var(--coral);height:${Math.max(15,Math.min(100,f/Math.max(result.a,result.b)*100-(Math.max(result.a,result.b)-f)/2))}%"></i>`).join('')}</div><div class="mut">Your pitch moved ${result.st>0?'+':''}${result.st.toFixed(1)} semitones from first half to second.</div><audio controls src="${result.url}"></audio>`:''}
+<div class="mut">${pat?'Experimental: checks the direction of your pitch only. It cannot tell High–High from Low–Low, or check vowels and consonants.':'Scoring needs a word with two tone marks.'}</div></div>
+<h2>Minimal-pair drills</h2><div class="tabs">${groups().map(g=>`<button class="chip ${g==group?'on':''}" data-group="${esc(g)}">${esc(g)}</button>`).join('')}${S.mode?'<button class="chip" data-add="group" data-key="">+ New set</button>':''}</div>
+<div class="tabs">${[['compare','Hear & compare'],['guess','Guess the meaning'],['repeat','Repeat & score']].map(m=>`<button class="chip ${m[0]==mode?'on':''}" data-mode="${m[0]}">${m[1]}</button>`).join('')}</div>
+<div class="card">${mode=='guess'?(quiz===null?'<button class="btn solid" id="newq">▶ Play a mystery tone</button>':`<button class="btn" data-play="${esc(quiz)}">▶ Replay</button> <button class="btn" id="newq">Next</button><div class="tabs" style="margin:10px 0 0">${p.map(v=>`<button class="chip" data-guess="${esc(v.id)}">${esc(v.e)}</button>`).join('')}</div>`):
+`<b>${esc(group)}</b> <span class="mut">as usually typed</span> <button class="btn" id="all">▶▶ Play all</button>${p.map(v=>`<div class="row"><span class="grow"><b style="font-size:20px">${esc(v.i)}</b> — ${esc(v.e)}${badge(v)}<div class="mut">${[PAT[toneOf(v.i)],extra(v)].filter(Boolean).join(' · ')}</div></span><span class="acts">${pen(v)}${save(v)}<button class="btn" data-play="${esc(v.id)}" aria-label="Play">▶</button>${mode=='repeat'?`<button class="btn" data-try="${esc(v.id)}">🎙 Try</button>`:''}</span></div>`).join('')}`}${addBtn('pair',group)}</div>
+<h2>Flashcards · ${esc(cat)}</h2><div class="card" style="text-align:center">${w?`<div class="big">${esc(shown?(flip?w.e:w.i):(flip?w.i:w.e))}</div>${badge(w)}<div class="tabs" style="justify-content:center;margin:10px 0 0">${pen(w)}${playBtn(w)}<button class="btn" id="show">Flip</button><button class="btn" id="next">Next</button><button class="btn" id="dir">${flip?'Igbo → English':'English → Igbo'}</button></div>`:'No words in this category yet.'}${addBtn('word',cat)}</div>`},
+words(){const q=$('#q').value.trim().toLowerCase(),plain=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),list=q?items().filter(w=>!w.letter&&plain(w.i+' '+w.e).includes(plain(q))):inCat(cat);
+return `<h2>${q?'Search results':'Words & dictionary'}</h2><div class="tabs">${cats().map(c=>`<button class="chip ${c==cat&&!q?'on':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}${S.mode?'<button class="chip" data-add="cat" data-key="">+ New category</button>':''}</div>
+<div class="mut" style="margin-bottom:8px">Starter words. Tone marks and dialect are not yet verified.</div><div class="two">${list.map(w=>`<div class="card row"><span class="grow"><b style="font-size:18px">${esc(flip?w.e:w.i)}</b><div class="mut">${esc(flip?w.i:w.e)}</div><div class="mut">${extra(w)}</div>${badge(w)}</span><span class="acts">${pen(w)}${playBtn(w)}${save(w)}</span></div>`).join('')||'<div class="card">Nothing here yet.</div>'}</div>${q?'':addBtn('word',cat)}
+<h2>Nkọwa Okwu dictionary</h2><div class="card">Full English ↔ Igbo lookups, on their own site. <p style="margin-top:8px"><a class="btn" href="https://nkowaokwu.com/home" target="_blank" rel="noopener">Open nkowaokwu.com</a></p></div>`},
+saved(){const low=[...new Set(S.scores.filter(v=>v.pts<70).map(v=>v.w))].map(get).filter(Boolean),kept=S.saved.map(get).filter(Boolean);
+return `<h2>Saved words</h2><div class="card">${kept.map(x=>`<div class="row"><span class="grow"><b>${esc(x.i)}</b><div class="mut">${esc(x.e)}</div>${badge(x)}</span><span class="acts">${pen(x)}${playBtn(x)}${save(x)}</span></div>`).join('')||'Nothing saved yet. Tap ☆ on any word.'}</div>${kept.length?'<p style="margin-top:10px"><button class="btn" id="copy">Copy study list</button></p>':''}
+<h2>Review deck (scored under 70%)</h2><div class="card">${low.map(x=>`<div class="row"><span class="grow"><b>${esc(x.i)}</b><div class="mut">${esc(x.e)}</div></span><span class="acts">${pen(x)}<button class="btn" data-try="${esc(x.id)}">Retry</button></span></div>`).join('')||'Low-scoring words will collect here.'}</div>`},
+profile(){return `${accountView()}<div class="mob">${rail()}${top3()}</div>`}};
+function render(){$('#nav').innerHTML=NAV.map(n=>`<button data-go="${n[0]}" ${n[0]==tab?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${n[2]}"/></svg>${n[1]}</button>`).join('');$('#view').innerHTML=V[tab]();const c=$('#contrib');c.textContent='✏️ Contributor: '+(S.mode?'On':'Off');c.classList.toggle('on',S.mode);c.setAttribute('aria-pressed',S.mode);$('#speed').textContent=speed==1?'1.0×':'0.75×';$('#net').textContent=navigator.onLine?'● Online':'○ Offline'}
+const copy=t=>navigator.clipboard.writeText(t).then(()=>toast('Copied')).catch(()=>toast('Copy was blocked by the browser'));
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.go){tab=d.go;if(d.pick)cat=d.pick;$('#q').value='';render();d.jump?$('#'+d.jump).scrollIntoView({behavior:'smooth'}):scrollTo(0,0);return}
+if(b.closest('#dlg'))return;
+if(b.id=='contrib')return toggleContrib();
+if(b.id=='account'){if(ME){tab='profile';render();scrollTo(0,0)}else openAuth();return}
+if(d.act)return act(d.act,d.id,b);
+if(d.edit)return openForm(get(d.edit));
+if(d.add)return openForm(null,d.add,d.key);
+if(d.letter){const x=get('l:'+d.letter);return S.mode?openForm(x):CLIPS[x.id]?play(x):toast(`“${d.letter}”: reference audio not recorded yet`)}
+if(d.tone)return tone(d.tone);
+if(d.play!==undefined)return play(get(d.play));
+if(d.save){if(!ME)return openAuth('Log in to save words to your profile.');const i=S.saved.indexOf(d.save);i<0?S.saved.push(d.save):S.saved.splice(i,1);persist()}
+else if(d.try!==undefined){sel=d.try;tab='practice';result=null;render();scrollTo(0,0);return}
+else if(d.group){group=d.group;quiz=null}else if(d.mode){mode=d.mode;quiz=null}else if(d.cat){cat=d.cat;card=0;$('#q').value=''}
+else if(d.guess){const a=get(quiz);toast(d.guess==quiz?`Correct: ${a.i}, ${a.e}`:'Not quite. Listen again.');return}
+else if(b.id=='all'){let at=0;inGroup(group).forEach(x=>{play(x,at);at+=(CLIPS[x.id]?2:.76/speed)+.5});return}
+else if(b.id=='newq'){const p=inGroup(group).filter(x=>CLIPS[x.id]||toneOf(x.i));if(!p.length)return toast('Add a recording to this set first');const x=p[Math.random()*p.length|0];quiz=x.id;play(x)}
+else if(b.id=='rec')return record();
+else if(b.id=='speed')speed=speed==1?.75:1;
+else if(b.id=='show')shown=!shown;else if(b.id=='next'){card++;shown=false}else if(b.id=='dir'){flip=!flip;shown=false}
+else if(b.id=='copy')return copy(S.saved.map(get).filter(Boolean).map(x=>x.i+' - '+x.e).join('\n'));
+render()});
+document.addEventListener('change',e=>{if(e.target.id=='up'&&e.target.files[0])score(e.target.files[0],get(sel))});
+/* inline add / edit card with recorder */
+const dlg=$('#dlg');let F=null;
+const field=(n,l,v,req,hint='')=>`<label>${l}<input class="f" name="${n}" value="${esc(v||'')}" ${req?'required':''} placeholder="${hint}"></label>`;
+function openForm(x,kind,key){const isNew=!x;kind=x?(x.letter?'letter':x.group?'pair':'word'):kind;const k=x?(x.group||x.cat):key;
+F={x,kind,key:k,blob:null,url:x?CLIPS[x.id]?.url:null,rec:null,busy:false,dirty:false};x=x||{};
+const verb=k=='Verbs';
+dlg.innerHTML=`<form id="ef"><h2>${isNew?{cat:'New category',group:'New minimal-pair set',pair:'Add to set: '+esc(k),word:'Add to '+esc(k)}[kind]:'Edit '+esc(x.i)}</h2>
+${kind=='cat'?field('name','Category name','',1):''}${kind=='group'?field('name','Spelling without tone marks','',1,'e.g. oke'):''}
+${kind=='cat'||kind=='group'?'<div class="mut" style="margin-top:8px">Add its first entry:</div>':''}
+${kind=='letter'?`<div class="big">${esc(x.i)}</div><div class="mut">Record this sound.</div>`:
+field('e','English term',x.e,1)+field('i','Tone-marked Igbo',x.i,1,'e.g. iri na otu')+(verb?field('past','Past',x.past)+field('done','Completed',x.done):'')+
+`<label>Dialect<input class="f" name="d" list="dl-d" value="${esc(x.d||'Onitsha')}"><datalist id="dl-d"><option value="Onitsha"><option value="Central"><option value="Owerri"><option value="Nsukka"></datalist></label>`+field('ex','Example in Igbo (optional)',x.ex)+field('exEn','Example in English (optional)',x.exEn)}
+<div class="rc" id="rc"></div>
+<div class="tabs" style="margin:14px 0 0"><button class="btn solid">Save</button><button type="button" class="btn" id="cancel">Cancel</button>
+${!isNew&&mine(x.id)?'<button type="button" class="btn" id="remove">Withdraw my pending change</button>':''}</div></form>`;
+recUI();dlg.showModal()}
+function recUI(msg){$('#rc').innerHTML=`<b>Record audio</b> <span class="mut">${msg||(F.rec?'● Recording (10 s max)…':F.url?'Listen back before saving.':'Say only this word or phrase, somewhere quiet.')}</span>
+${F.url&&!F.rec?`<audio controls src="${F.url}"></audio>`:''}<div class="tabs" style="margin:8px 0 0"><button type="button" class="btn rec" id="mic">${F.rec?'■ Stop':F.url?'● Re-record':'● Record Audio'}</button>
+<label class="btn" style="display:inline-block;margin:0;cursor:pointer">Upload clip<input type="file" id="clipfile" accept="audio/*" hidden></label>${F.blob&&!F.rec?'<button type="button" class="btn" id="noclip">Discard new clip</button>':''}</div>`}
+function useBlob(f,blob){if(f.url&&f.dirty&&f.blob)URL.revokeObjectURL(f.url);f.blob=blob;f.url=blob&&URL.createObjectURL(blob);f.dirty=true}
+async function mic(){const f=F;if(f.rec)return f.rec.stop();if(f.busy)return;f.busy=true;
+try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+if(F!==f||!dlg.open){st.getTracks().forEach(t=>t.stop());return}
+const r=new MediaRecorder(st),ch=[];f.rec=r;r.ondataavailable=e=>ch.push(e.data);
+r.onstop=()=>{st.getTracks().forEach(t=>t.stop());clearTimeout(r.timer);f.rec=null;if(F!==f||!dlg.open)return;useBlob(f,new Blob(ch,{type:r.mimeType}));recUI()};
+r.start();r.timer=setTimeout(()=>r.state=='recording'&&r.stop(),10000);recUI()}
+catch(e){if(F===f)recUI('Microphone unavailable here. Use “Upload clip” instead.')}finally{f.busy=false}}
+dlg.addEventListener('close',()=>{F?.rec?.stop();F=null});
+dlg.addEventListener('change',e=>{if(e.target.id!='clipfile'||!e.target.files[0])return;const file=e.target.files[0];if(file.size>5e6)return toast('Choose a clip under 5 MB');useBlob(F,file);recUI()});
+dlg.addEventListener('click',async e=>{const id=e.target.closest('button')?.id,f=F;if(!id||!f)return;
+if(id=='cancel')dlg.close();else if(id=='mic')mic();else if(id=='noclip'){useBlob(f,null);f.url=f.x&&CLIPS[f.x.id]?.url;f.dirty=false;recUI()}
+else if(id=='remove'){if(e.target.dataset.sure!='1'){e.target.dataset.sure='1';e.target.textContent='Tap again to confirm';return}
+withdraw(f.x.id)}});
+dlg.addEventListener('submit',async e=>{e.preventDefault();const f=F;if(!f||f.saving)return;if(f.rec)return toast('Stop the recording first');
+const v=Object.fromEntries([...new FormData(e.target)].map(([a,b])=>[a,b.trim().normalize('NFC')]));const name=v.name;delete v.name;
+if(f.kind!='letter'&&(!v.i||!v.e))return toast('Fill in both English and Igbo');
+if((f.kind=='pair'||f.kind=='group')&&!/[\u0300\u0301\u0304]/.test(v.i.normalize('NFD')))return toast('Minimal pairs need tone marks, for example á or à');
+if(f.kind=='cat'||f.kind=='group'){if(!name)return toast('Give it a name');if((f.kind=='cat'?cats():groups()).some(n=>n.toLowerCase()==name.toLowerCase()))return toast('That already exists')}
+f.saving=true;const id=f.x?f.x.id:'u:'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let data;
+if(f.kind=='letter')data={};
+else{data=clean(v);if(f.kind=='pair'||f.kind=='group')data.group=f.kind=='group'?name:(f.x?f.x.group:f.key);else data.cat=f.kind=='cat'?name:(f.x?f.x.cat:f.key)}
+const changed=!f.x||FIELDS.some(k=>k in v&&v[k]!=(f.x[k]||(k=='d'?'Onitsha':'')));
+if(!changed&&!(f.dirty&&f.blob)){dlg.close();return}
+try{await submitEntry(id,data,f.dirty?f.blob:null)}catch(err){f.saving=false;return toast('Not sent: '+err.message)}
+if(f.kind=='cat'){cat=name;card=0}if(f.kind=='group'){group=name;quiz=null}
+result=null;dlg.close();render();toast(PROFILE.role=='admin'?'Published for everyone':'Sent for review')});
+
+$('#q').addEventListener('input',()=>{if($('#q').value&&tab!='words')tab='words';render()});
+addEventListener('online',render);addEventListener('offline',render);
+render();
+</script>
+<script>
+/* Accounts, review queue and admin. The publishable key is meant to be public; the database rules (schema.sql) do the protecting. */
+const SUPABASE_URL='https://yssgxvqbvlyrlnatbjji.supabase.co',SUPABASE_KEY='sb_publishable_XAA1V_nsJDSNIvXp_zZgzw_MipdFH1n';
+const sb=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
+let ME=null,PROFILE=null,PEOPLE=[],QUEUE=[],LIVE=[],syncError='';
+const must=async q=>{const{data,error}=await q;if(error)throw error;return data};
+const canEdit=()=>['contributor','admin'].includes(PROFILE?.role);
+const mine=id=>OVER.some(r=>r.item_id==id&&r.status=='pending');
+S.mode=false;
+/* personal data follows the account */
+let timer;const saveLocal=()=>{try{localStorage.setItem('uda',JSON.stringify(S))}catch(e){}};
+const push=async()=>{if(!ME||!S.dirty)return;const snap=JSON.stringify({saved:S.saved,scores:S.scores.slice(-200)});
+ const{error}=await sb.from('user_data').upsert({user_id:ME.id,data:JSON.parse(snap)});if(!error&&snap==JSON.stringify({saved:S.saved,scores:S.scores.slice(-200)})){S.dirty=false;saveLocal()}};
+persist=()=>{if(ME)S.dirty=true;saveLocal();clearTimeout(timer);timer=setTimeout(push,800)};
+async function syncMe(){const row=await must(sb.from('user_data').select('data').eq('user_id',ME.id).maybeSingle()),d=row?.data||{},first=S.uid!=ME.id;
+ if(S.uid&&first){S.saved=[];S.scores=[];S.dirty=false}
+ if(first){const seen=new Set((d.scores||[]).map(x=>x.t+x.w));S.saved=[...new Set([...(d.saved||[]),...S.saved])];S.scores=[...(d.scores||[]),...S.scores.filter(x=>!seen.has(x.t+x.w))];S.uid=ME.id;S.dirty=true}
+ else if(!S.dirty){S.saved=d.saved||[];S.scores=d.scores||[]}
+ saveLocal();await push()}
+async function loadContent(){const rows=await must(sb.from('submissions').select('*').order('created_at'));
+ LIVE=rows.filter(r=>r.status=='approved').sort((a,b)=>(a.reviewed_at||a.created_at).localeCompare(b.reviewed_at||b.created_at));
+ QUEUE=rows.filter(r=>r.status=='pending');
+ OVER=[...LIVE,...QUEUE.filter(r=>r.author==ME?.id)];
+ try{localStorage.setItem('uda-approved',JSON.stringify(LIVE))}catch(e){}
+ for(const k in CLIPS)delete CLIPS[k];
+ const withAudio=[...LIVE,...QUEUE].filter(r=>r.audio_path);
+ if(withAudio.length){const urls=await must(sb.storage.from('clips').createSignedUrls(withAudio.map(r=>r.audio_path),604800));
+  const by=Object.fromEntries(urls.filter(u=>u.signedUrl).map(u=>[u.path,u.signedUrl]));
+  QUEUE.forEach(r=>r.url=by[r.audio_path]);OVER.forEach(r=>{if(by[r.audio_path])CLIPS[r.item_id]={url:by[r.audio_path]}})}}
+let running=Promise.resolve();
+const refresh=()=>running=running.then(async()=>{if(!sb){syncError='The account service did not load. Check your connection and reload.';return}
+ try{const{data:{session}}=await sb.auth.getSession();ME=session?.user||null;PROFILE=null;PEOPLE=[];
+  if(ME){PROFILE=await must(sb.from('profiles').select('*').eq('id',ME.id).single());await syncMe()}
+  if(!canEdit())S.mode=false;
+  await loadContent();
+  if(PROFILE?.role=='admin')PEOPLE=await must(sb.from('profiles').select('*').order('created_at'));
+  syncError=''}
+ catch(e){syncError=/relation|schema cache|PGRST/.test(e.message+e.code)?'The database is not set up yet. Run schema.sql in Supabase.':'Could not reach the server: '+e.message}
+ $('#account').textContent=ME?(PROFILE?.name||ME.email.split('@')[0]):'Log in';render()});
+function toggleContrib(){if(!ME)return openAuth('Log in with your contributor account, or sign up and apply.','Contributor login');
+ if(!canEdit()){tab='profile';render();return toast(PROFILE?.application=='pending'?'Your application is waiting for approval':'Apply below to become a contributor')}
+ S.mode=!S.mode;saveLocal();render();if(S.mode)toast('Edit layer on. Changes go to review.')}
+/* log in / sign up */
+function openAuth(note,title,signup){F=null;dlg.innerHTML=`<form id="af" data-signup="${signup?1:''}"><h2>${signup?'Create your account':title||'Log in'}</h2><div class="mut">${note||''}</div>
+${signup?field('name','Name','',1):''}<label>Email<input class="f" type="email" name="email" autocomplete="email" required></label>
+<label>Password<input class="f" type="password" name="password" minlength="8" autocomplete="${signup?'new-password':'current-password'}" required></label>
+<div class="tabs" style="margin:14px 0 0"><button class="btn solid">${signup?'Sign up':'Log in'}</button><button type="button" class="btn" id="swap">${signup?'I have an account':'Sign up instead'}</button><button type="button" class="btn" id="shut">Close</button></div></form>`;
+ if(!dlg.open)dlg.showModal()}
+dlg.addEventListener('click',e=>{const id=e.target.id;if(id=='shut')dlg.close();if(id=='swap')openAuth('','',!$('#af').dataset.signup)});
+dlg.addEventListener('submit',async e=>{if(e.target.id!='af')return;e.preventDefault();e.stopImmediatePropagation();
+ if(!sb)return toast('Account service unavailable. Reload while online.');
+ const f=Object.fromEntries(new FormData(e.target)),up=e.target.dataset.signup,btn=e.target.querySelector('.solid');btn.disabled=true;
+ const{data,error}=up?await sb.auth.signUp({email:f.email,password:f.password,options:{data:{name:f.name},emailRedirectTo:location.href.split('#')[0]}}):await sb.auth.signInWithPassword({email:f.email,password:f.password});
+ btn.disabled=false;if(error)return toast(error.message);
+ dlg.close();if(up&&!data.session)return toast('Check your email to confirm your account, then log in.');
+ await refresh();toast('Welcome')},true);
+/* contributor entries */
+async function submitEntry(id,data,blob){if(!canEdit())throw Error('You are not an approved contributor');
+ const old=QUEUE.filter(r=>r.item_id==id&&r.author==ME.id);
+ let path=old.at(-1)?.audio_path||[...LIVE].reverse().find(r=>r.item_id==id&&r.audio_path?.startsWith(ME.id+'/'))?.audio_path||null;
+ if(blob){path=`${ME.id}/${crypto.randomUUID()}`;const type=(blob.type||'audio/webm').split(';')[0];await must(sb.storage.from('clips').upload(path,blob,{contentType:type}))}
+ const admin=PROFILE.role=='admin';
+ await must(sb.from('submissions').insert({item_id:id,data,audio_path:path,status:admin?'approved':'pending',reviewed_at:admin?new Date().toISOString():null}));
+ if(old.length)await must(sb.from('submissions').delete().in('id',old.map(r=>r.id)));
+ await refresh()}
+async function withdraw(item){try{await must(sb.from('submissions').delete().eq('item_id',item).eq('author',ME.id).eq('status','pending'));dlg.close();await refresh()}catch(e){toast(e.message)}}
+/* profile tab: account, application, admin */
+const who=id=>{const p=PEOPLE.find(x=>x.id==id);return p?`${p.name||''} (${p.email})`:'Unknown'};
+const btn=(act,id,label,cls='')=>`<button class="btn ${cls}" data-act="${act}" data-id="${esc(id)}">${label}</button>`;
+const line=(main,sub,acts)=>`<div class="row"><span class="grow"><b>${esc(main)}</b><div class="mut">${esc(sub||'')}</div></span><span class="acts">${acts}</span></div>`;
+function accountView(){const err=syncError?`<div class="card" style="margin-bottom:12px">${esc(syncError)}</div>`:'';
+ if(!ME)return `${err}<h2>Your profile</h2><div class="card">Log in to keep your saved words and scores on every device.<p style="margin-top:10px">${btn('login','','Log in','solid')} ${btn('signup','','Sign up')}</p></div>`;
+ const p=PROFILE||{};let h=`${err}<h2>Your profile</h2><div class="card">${line(p.name||ME.email,ME.email+' · '+(p.role||''),btn('logout','','Log out'))}<div class="mut">${S.saved.length} saved words · ${S.scores.length} drills${S.dirty?' · not yet synced':''}</div></div>`;
+ if(p.role=='learner')h+=`<h2>Become a contributor</h2><div class="card">${p.application=='pending'?'Your application is waiting for the admin.':`${p.application=='rejected'?'<div class="mut">Your last application was not approved. You can apply again.</div>':''}<label>Your dialect and how you can help<input class="f" id="why" maxlength="500"></label><p style="margin-top:10px">${btn('apply','','Apply to contribute','solid')}</p>`}</div>`;
+ const pend=QUEUE.filter(r=>r.author==ME.id);
+ if(p.role=='contributor')h+=`<h2>Waiting for review</h2><div class="card">${pend.map(r=>line(r.data.i||r.item_id,r.data.e,btn('withdraw',r.item_id,'Withdraw'))).join('')||'Nothing pending. Turn on Contributor Mode to add entries.'}</div>`;
+ if(p.role!='admin')return h;
+ const apps=PEOPLE.filter(x=>x.application=='pending'),team=PEOPLE.filter(x=>x.role=='contributor');
+ return h+`<h2>Admin · applications (${apps.length})</h2><div class="card">${apps.map(x=>line(x.name||x.email,x.email+' · '+(x.note||''),btn('grant',x.id,'Approve','solid')+btn('deny',x.id,'Reject'))).join('')||'No applications.'}</div>
+<h2>Admin · entries to review (${QUEUE.length})</h2><div class="card">${QUEUE.map(r=>{const d=clean(r.data),now=get(r.item_id);return `<div class="row" style="flex-wrap:wrap"><span class="grow"><b>${esc(d.i||now?.i||r.item_id)}</b> — ${esc(d.e||now?.e||'')}<div class="mut">${esc([d.cat||d.group,d.d,d.past,d.done,d.ex,d.exEn].filter(Boolean).join(' · '))}</div>${now&&d.i&&now.i!=d.i?`<div class="mut">Currently: ${esc(now.i)}</div>`:''}<div class="mut">By ${esc(who(r.author))}</div>${r.url?`<audio controls preload="none" src="${esc(r.url)}" style="max-width:100%"></audio>`:''}</span><span class="acts">${btn('ok',r.id,'Approve','solid')}${btn('no',r.id,'Reject')}</span></div>`}).join('')||'Queue is empty.'}</div>
+<h2>Admin · contributors (${team.length})</h2><div class="card">${team.map(x=>line(x.name||x.email,x.email,btn('revoke',x.id,'Remove access'))).join('')||'None yet.'}</div>
+<h2>Admin · published changes (${LIVE.length})</h2><div class="card">${[...LIVE].reverse().map(r=>line(r.data.i||r.item_id,r.data.e,btn('unpublish',r.id,'Unpublish'))).join('')||'Nothing published yet.'}</div>`}
+async function act(a,id,b){if(a=='login')return openAuth();if(a=='signup')return openAuth('','',true);if(a=='withdraw')return withdraw(id);
+ if((a=='revoke'||a=='unpublish')&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to confirm';return}
+ b.disabled=true;
+ try{if(a=='logout'){await push();if(S.dirty&&!b.dataset.sure){b.dataset.sure=1;b.disabled=false;b.textContent='Unsynced changes. Log out anyway?';return}
+   await must(sb.auth.signOut({scope:'local'}));S.saved=[];S.scores=[];delete S.uid;S.dirty=false;S.mode=false;saveLocal();result=null}
+  else if(a=='apply')await must(sb.rpc('apply_to_contribute',{reason:$('#why').value}));
+  else if(a=='grant'||a=='deny'||a=='revoke')await must(sb.from('profiles').update(a=='grant'?{role:'contributor',application:'none'}:a=='deny'?{application:'rejected'}:{role:'learner'}).eq('id',id));
+  else await must(sb.from('submissions').update({status:a=='ok'?'approved':'rejected',reviewed_at:new Date().toISOString()}).eq('id',id));
+  await refresh()}catch(e){b.disabled=false;toast(e.message)}}
+try{OVER=LIVE=JSON.parse(localStorage.getItem('uda-approved')||'[]')}catch(e){}
+addEventListener('online',refresh);
+sb?.auth.onAuthStateChange(ev=>{if(ev=='SIGNED_IN'&&!ME||ev=='SIGNED_OUT'&&ME)setTimeout(refresh)});
+if(location.hash=='#contributor')setTimeout(()=>refresh().then(()=>{if(!ME)toggleContrib()}));else refresh();
+</script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js')</script><script>
+/* light / dark: follows the phone until the user picks one */
+(()=>{const root=document.documentElement,btn=$('#theme');
+const show=t=>{root.dataset.theme=t;const d=t=='dark';btn.textContent=d?'☀️ Light':'🌙 Dark';btn.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');$('meta[name=theme-color]').content=d?'#121c2e':'#134E4A'};
+btn.onclick=()=>{const t=root.dataset.theme=='dark'?'light':'dark';try{localStorage.setItem('uda-theme',t)}catch(e){}show(t)};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{let saved;try{saved=localStorage.getItem('uda-theme')}catch(_){}if(!saved)show(e.matches?'dark':'light')});
+show(root.dataset.theme)})();
+</script>
+</body></html>
