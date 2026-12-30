@@ -56,6 +56,7 @@ input.f{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 1
 .ed{font-size:13px;padding:4px 7px;border-radius:8px;border:1px solid var(--line);background:#fff;flex:none}
 .badge{display:inline-block;font-size:10px;font-weight:600;background:#fff6da;color:#7a5a00;border-radius:6px;padding:1px 6px;vertical-align:middle;white-space:nowrap}
 .add{width:100%;margin-top:10px;border:2px dashed var(--line);border-radius:14px;padding:11px;font-weight:600;color:var(--teal)}
+.word{text-align:left;padding:0;display:block}
 .acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 dialog{border:0;border-radius:18px;padding:20px;width:min(460px,94vw);max-height:90vh;margin:auto;color:var(--ink)}dialog::backdrop{background:#0f172a80}
 dialog label{display:block;margin-top:10px;font-weight:500}.rc{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}.rc audio{width:100%;margin-top:8px}
@@ -127,7 +128,7 @@ const toneOf=w=>{const m=(w.normalize('NFD').match(/[\u0300\u0301]/g)||[]).map(c
 let OVER=[];
 const FIELDS=['cat','group','e','i','d','ex','exEn','past','done'];
 const clean=d=>Object.fromEntries(FIELDS.filter(k=>d&&d[k]!=null&&d[k]!=='').map(k=>[k,String(d[k]).slice(0,300)]));
-const items=()=>{const m=new Map(BASE.map(x=>[x.id,x]));for(const r of OVER){const x={...(m.get(r.item_id)||{id:r.item_id,i:'',e:'',letter:r.item_id.startsWith('l:')}),...clean(r.data),community:r.status!='approved'||!r.reviewed_at};m.set(r.item_id,x)}return[...m.values()]};
+const items=()=>{const m=new Map(BASE.map(x=>[x.id,x]));for(const r of OVER){if(r.item_id.includes('#')||!m.has(r.item_id)&&!r.item_id.startsWith('l:')&&!r.data?.i)continue;const x={...(m.get(r.item_id)||{id:r.item_id,i:'',e:'',letter:r.item_id.startsWith('l:')}),...clean(r.data),community:r.status!='approved'||!r.reviewed_at};m.set(r.item_id,x)}return[...m.values()]};
 const get=id=>items().find(x=>x.id==id);
 const find=k=>get(k)||items().find(x=>x.i==k);
 const cats=()=>[...new Set([...Object.keys(RAW),'Phrases','Verbs',...items().map(x=>x.cat).filter(Boolean)])];
@@ -160,7 +161,11 @@ catch(e){rec=null;toast('Microphone is blocked here. Upload a voice recording in
 const save=x=>`<button class="btn" data-save="${esc(x.id)}" aria-pressed="${S.saved.includes(x.id)}" aria-label="Save ${esc(x.i)}">${S.saved.includes(x.id)?'★':'☆'}</button>`;
 const pen=x=>S.mode?`<button class="ed" data-edit="${esc(x.id)}" aria-label="Edit ${esc(x.i)}">✏️</button>`:'';
 const badge=x=>x.community?' <span class="badge">Community / Unverified</span>':'';
-const playBtn=x=>CLIPS[x.id]||toneOf(x.i)&&x.group?`<button class="btn" data-play="${esc(x.id)}" aria-label="Play ${esc(x.i)}">▶</button>`:'';
+/* one sound button per Igbo form: play it, record it (Contributor Mode), or say it is missing */
+const soundAttr=(id,text)=>CLIPS[id]?`data-play="${esc(id)}"`:S.mode?`data-rec="${esc(id)}" data-form="${esc(text)}"`:`data-norec="${esc(text)}"`;
+const say=(id,text,label='')=>`<button class="btn" ${soundAttr(id,text)} aria-label="${CLIPS[id]?'Play':S.mode?'Record':'No recording yet for'} ${esc(text)}">${CLIPS[id]?'▶':S.mode?'🎙':'🔇'}${label&&' '+label}</button>`;
+const playBtn=x=>!CLIPS[x.id]&&x.group&&toneOf(x.i)?`<button class="btn" data-play="${esc(x.id)}" aria-label="Play ${esc(x.i)}">▶</button>`:say(x.id,x.i);
+const forms=x=>{const f=[x.past&&say(x.id+'#past',x.past,'Past'),x.done&&say(x.id+'#done',x.done,'Completed'),x.ex&&say(x.id+'#ex',x.ex,'Example')].filter(Boolean);return f.length?`<div class="tabs" style="margin:6px 0 0">${f.join('')}</div>`:''};
 const extra=x=>[x.d,x.past&&'Past: '+x.past,x.done&&'Completed: '+x.done,x.ex,x.exEn].filter(Boolean).map(esc).join(' · ');
 const addBtn=(kind,key,label='+ Add Entry')=>S.mode?`<button class="add" data-add="${kind}" data-key="${esc(key)}">${label}</button>`:'';
 const avg=()=>S.scores.length?Math.round(S.scores.reduce((a,s)=>a+s.pts,0)/S.scores.length):0;
@@ -191,7 +196,7 @@ ${result&&result.w==x.id?`<div class="big" style="color:var(--teal);margin-top:1
 <h2>Flashcards · ${esc(cat)}</h2><div class="card" style="text-align:center">${w?`<div class="big">${esc(shown?(flip?w.e:w.i):(flip?w.i:w.e))}</div>${badge(w)}<div class="tabs" style="justify-content:center;margin:10px 0 0">${pen(w)}${playBtn(w)}<button class="btn" id="show">Flip</button><button class="btn" id="next">Next</button><button class="btn" id="dir">${flip?'Igbo → English':'English → Igbo'}</button></div>`:'No words in this category yet.'}${addBtn('word',cat)}</div>`},
 words(){const q=$('#q').value.trim().toLowerCase(),plain=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),list=q?items().filter(w=>!w.letter&&plain(w.i+' '+w.e).includes(plain(q))):inCat(cat);
 return `<h2>${q?'Search results':'Words & dictionary'}</h2><div class="tabs">${cats().map(c=>`<button class="chip ${c==cat&&!q?'on':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}${S.mode?'<button class="chip" data-add="cat" data-key="">+ New category</button>':''}</div>
-<div class="mut" style="margin-bottom:8px">Starter words. Tone marks and dialect are not yet verified.</div><div class="two">${list.map(w=>`<div class="card row"><span class="grow"><b style="font-size:18px">${esc(flip?w.e:w.i)}</b><div class="mut">${esc(flip?w.i:w.e)}</div><div class="mut">${extra(w)}</div>${badge(w)}</span><span class="acts">${pen(w)}${playBtn(w)}${save(w)}</span></div>`).join('')||'<div class="card">Nothing here yet.</div>'}</div>${q?'':addBtn('word',cat)}
+<div class="mut" style="margin-bottom:8px">Starter words. Tone marks and dialect are not yet verified.${S.mode?` <b>${list.filter(w=>!CLIPS[w.id]).length} of ${list.length} here still need a recording.</b>`:''}</div><div class="two">${list.map(w=>`<div class="card row"><span class="grow"><button class="word" ${soundAttr(w.id,w.i)}><b style="font-size:18px">${esc(flip?w.e:w.i)}</b></button><div class="mut">${esc(flip?w.i:w.e)}</div><div class="mut">${extra(w)}</div>${forms(w)}${badge(w)}</span><span class="acts">${pen(w)}${playBtn(w)}${save(w)}</span></div>`).join('')||'<div class="card">Nothing here yet.</div>'}</div>${q?'':addBtn('word',cat)}
 <h2>Nkọwa Okwu dictionary</h2><div class="card">Full English ↔ Igbo lookups, on their own site. <p style="margin-top:8px"><a class="btn" href="https://nkowaokwu.com/home" target="_blank" rel="noopener">Open nkowaokwu.com</a></p></div>`},
 saved(){const low=[...new Set(S.scores.filter(v=>v.pts<70).map(v=>v.w))].map(get).filter(Boolean),kept=S.saved.map(get).filter(Boolean);
 return `<h2>Saved words</h2><div class="card">${kept.map(x=>`<div class="row"><span class="grow"><b>${esc(x.i)}</b><div class="mut">${esc(x.e)}</div>${badge(x)}</span><span class="acts">${pen(x)}${playBtn(x)}${save(x)}</span></div>`).join('')||'Nothing saved yet. Tap ☆ on any word.'}</div>${kept.length?'<p style="margin-top:10px"><button class="btn" id="copy">Copy study list</button></p>':''}
@@ -209,7 +214,9 @@ if(d.edit)return openForm(get(d.edit));
 if(d.add)return openForm(null,d.add,d.key);
 if(d.letter){const x=get('l:'+d.letter);return S.mode?openForm(x):CLIPS[x.id]?play(x):toast(`“${d.letter}”: reference audio not recorded yet`)}
 if(d.tone)return tone(d.tone);
-if(d.play!==undefined)return play(get(d.play));
+if(d.play!==undefined)return play(get(d.play)||{id:d.play,i:''});
+if(d.rec)return openForm({id:d.rec,letter:true,i:d.form,e:''});
+if(d.norec!==undefined)return toast(canEdit()?'Turn on Contributor Mode to record it':'No recording of “'+d.norec+'” yet');
 if(d.save){if(!ME)return openAuth('Log in to save words to your profile.');const i=S.saved.indexOf(d.save);i<0?S.saved.push(d.save):S.saved.splice(i,1);persist()}
 else if(d.try!==undefined){sel=d.try;tab='practice';result=null;render();scrollTo(0,0);return}
 else if(d.group){group=d.group;quiz=null}else if(d.mode){mode=d.mode;quiz=null}else if(d.cat){cat=d.cat;card=0;$('#q').value=''}
@@ -228,10 +235,10 @@ const field=(n,l,v,req,hint='')=>`<label>${l}<input class="f" name="${n}" value=
 function openForm(x,kind,key){const isNew=!x;kind=x?(x.letter?'letter':x.group?'pair':'word'):kind;const k=x?(x.group||x.cat):key;
 F={x,kind,key:k,blob:null,url:x?CLIPS[x.id]?.url:null,rec:null,busy:false,dirty:false};x=x||{};
 const verb=k=='Verbs';
-dlg.innerHTML=`<form id="ef"><h2>${isNew?{cat:'New category',group:'New minimal-pair set',pair:'Add to set: '+esc(k),word:'Add to '+esc(k)}[kind]:'Edit '+esc(x.i)}</h2>
+dlg.innerHTML=`<form id="ef"><h2>${isNew?{cat:'New category',group:'New minimal-pair set',pair:'Add to set: '+esc(k),word:'Add to '+esc(k)}[kind]:(kind=='letter'?'Record: ':'Edit ')+esc(x.i)}</h2>
 ${kind=='cat'?field('name','Category name','',1):''}${kind=='group'?field('name','Spelling without tone marks','',1,'e.g. oke'):''}
 ${kind=='cat'||kind=='group'?'<div class="mut" style="margin-top:8px">Add its first entry:</div>':''}
-${kind=='letter'?`<div class="big">${esc(x.i)}</div><div class="mut">Record this sound.</div>`:
+${kind=='letter'?`<div class="mut">Record only this, clearly, somewhere quiet.</div>`:
 field('e','English term',x.e,1)+field('i','Tone-marked Igbo',x.i,1,'e.g. iri na otu')+(verb?field('past','Past',x.past)+field('done','Completed',x.done):'')+
 `<label>Dialect<input class="f" name="d" list="dl-d" value="${esc(x.d||'Onitsha')}"><datalist id="dl-d"><option value="Onitsha"><option value="Central"><option value="Owerri"><option value="Nsukka"></datalist></label>`+field('ex','Example in Igbo (optional)',x.ex)+field('exEn','Example in English (optional)',x.exEn)}
 <div class="rc" id="rc"></div>
@@ -256,6 +263,7 @@ if(id=='cancel')dlg.close();else if(id=='mic')mic();else if(id=='noclip'){useBlo
 else if(id=='remove'){if(e.target.dataset.sure!='1'){e.target.dataset.sure='1';e.target.textContent='Tap again to confirm';return}
 withdraw(f.x.id)}});
 dlg.addEventListener('submit',async e=>{e.preventDefault();const f=F;if(!f||f.saving)return;if(f.rec)return toast('Stop the recording first');
+if(f.kind=='letter'&&!f.blob)return toast('Record or upload a clip first');
 const v=Object.fromEntries([...new FormData(e.target)].map(([a,b])=>[a,b.trim().normalize('NFC')]));const name=v.name;delete v.name;
 if(f.kind!='letter'&&(!v.i||!v.e))return toast('Fill in both English and Igbo');
 if((f.kind=='pair'||f.kind=='group')&&!/[\u0300\u0301\u0304]/.test(v.i.normalize('NFD')))return toast('Minimal pairs need tone marks, for example á or à');
@@ -354,7 +362,7 @@ async function withdraw(item){try{await must(sb.from('submissions').delete().eq(
 const who=id=>{const p=PEOPLE.find(x=>x.id==id);return p?`${p.name||''} (${p.email})`:'Unknown'};
 const btn=(act,id,label,cls='')=>`<button class="btn ${cls}" data-act="${act}" data-id="${esc(id)}">${label}</button>`;
 const line=(main,sub,acts)=>`<div class="row"><span class="grow"><b>${esc(main)}</b><div class="mut">${esc(sub||'')}</div></span><span class="acts">${acts}</span></div>`;
-const entry=(r,acts)=>{const d=clean(r.data),base=get(r.item_id);return `<div class="row" style="flex-wrap:wrap"><span class="grow"><b>${esc(d.i||base?.i||r.item_id)}</b>${d.e||base?.e?' — '+esc(d.e||base.e):''}<div class="mut">${esc([d.cat||d.group,d.d,d.past,d.done,d.ex,d.exEn].filter(Boolean).join(' · '))}</div><div class="mut">${PROFILE.role=='admin'?'By '+esc(who(r.author))+' · ':''}${esc(new Date(r.created_at).toLocaleString())}</div>${!r.audio_path?'<div class="mut">No recording attached</div>':r.url?`<audio controls preload="metadata" src="${esc(r.url)}" style="max-width:100%"></audio>`:`<div class="mut">Recording could not be loaded${r.err?': '+esc(r.err):''}</div>`}</span><span class="acts">${acts}</span></div>`};
+const entry=(r,acts)=>{const[key,form]=r.item_id.split('#'),d=clean(r.data),base=get(key);if(form&&base)d.i=base[form];return `<div class="row" style="flex-wrap:wrap"><span class="grow"><b>${esc(d.i||base?.i||r.item_id)}</b>${d.e||base?.e?' — '+esc(d.e||base.e):''}<div class="mut">${esc([d.cat||d.group,d.d,d.past,d.done,d.ex,d.exEn].filter(Boolean).join(' · '))}</div><div class="mut">${PROFILE.role=='admin'?'By '+esc(who(r.author))+' · ':''}${esc(new Date(r.created_at).toLocaleString())}</div>${!r.audio_path?'<div class="mut">No recording attached</div>':r.url?`<audio controls preload="metadata" src="${esc(r.url)}" style="max-width:100%"></audio>`:`<div class="mut">Recording could not be loaded${r.err?': '+esc(r.err):''}</div>`}</span><span class="acts">${acts}</span></div>`};
 function accountView(){const err=syncError?`<div class="card" style="margin-bottom:12px">${esc(syncError)}</div>`:'';
  if(!ME)return `${err}<h2>Your profile</h2><div class="card">Log in to keep your saved words and scores on every device.<p style="margin-top:10px">${btn('login','','Log in','solid')} ${btn('signup','','Sign up')}</p></div>`;
  const p=PROFILE||{};let h=`${err}<h2>Your profile</h2><div class="card">${line(p.name||ME.email,ME.email+' · '+(p.role||''),btn('logout','','Log out'))}<div class="mut">${S.saved.length} saved words · ${S.scores.length} drills${S.dirty?' · not yet synced':''}</div></div>`;
