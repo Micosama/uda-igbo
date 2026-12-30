@@ -377,4 +377,34 @@ btn.onclick=()=>{const t=root.dataset.theme=='dark'?'light':'dark';try{localStor
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{let saved;try{saved=localStorage.getItem('uda-theme')}catch(_){}if(!saved)show(e.matches?'dark':'light')});
 show(root.dataset.theme)})();
 </script>
+<style>
+#inst{position:fixed;left:12px;right:12px;bottom:12px;max-width:440px;margin:auto;z-index:8;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px #0004;padding:14px 16px}
+#inst[hidden]{display:none}#inst .acts{justify-content:flex-start;margin-top:10px}#inst a.btn{text-decoration:none}
+@media(max-width:720px){#inst{bottom:78px}}
+</style>
+<div id="inst" role="region" aria-label="Install the app" hidden><b>Get the Ụda Igbo app</b><div class="mut" id="instmsg"></div>
+<div class="acts"><button class="btn solid" id="instgo">Install</button><a class="btn" id="instapk" href="uda-igbo.apk" download>Download Android APK</a><button class="btn" id="instno">Not now</button></div></div>
+<script>
+/* install banner: web app install, APK download when uda-igbo.apk is uploaded, iPhone steps */
+(()=>{const box=$('#inst'),go=$('#instgo'),apk=$('#instapk'),msg=$('#instmsg'),ua=navigator.userAgent;
+const ios=/iPhone|iPad|iPod/.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1,android=/Android/.test(ua);
+const inApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone||document.referrer.startsWith('android-app://');
+try{if(inApp)sessionStorage.setItem('uda-inapp','1');if(sessionStorage.getItem('uda-inapp'))return}catch(e){}
+if(inApp)return;
+const snoozed=()=>{try{return Date.now()<+localStorage.getItem('uda-install-later')}catch(e){return false}};
+let ask=null,hasApk=false;
+function show(){if(snoozed()||!(ask||hasApk||ios))return;
+go.hidden=!ask;apk.hidden=!hasApk;
+msg.textContent=ios?'On iPhone: open this page in Safari, tap Share, then Add to Home Screen.':hasApk&&ask?'Install in one tap, or download the Android file.':hasApk?'Download the Android app file.':'Install it on your home screen in one tap.';
+box.hidden=false}
+const later=days=>{try{localStorage.setItem('uda-install-later',Date.now()+days*864e5)}catch(e){}box.hidden=true};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;show()});
+addEventListener('appinstalled',()=>later(3650));
+go.onclick=async()=>{const p=ask;if(!p)return;ask=null;box.hidden=true;p.prompt();const{outcome}=await p.userChoice;if(outcome!='accepted')later(3)};
+apk.onclick=()=>{later(30);toast('Downloading. Open the file when it finishes to install.')};
+$('#instno').onclick=()=>later(3);
+if(android&&location.protocol.startsWith('http'))fetch('uda-igbo.apk',{method:'HEAD',cache:'no-store'}).then(r=>{hasApk=r.ok;show()}).catch(()=>{});
+if(ios)show();
+})();
+</script>
 </body></html>
